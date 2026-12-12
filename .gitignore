@@ -1,0 +1,13 @@
+# Dependencies installed by npm
+node_modules/
+
+# Build output from `npm run build`
+dist/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Logs and OS clutter
+*.log
+.DS_Store
+Thumbs.db
