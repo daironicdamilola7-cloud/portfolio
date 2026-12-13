@@ -1,0 +1,7 @@
+# Upload only what the site needs; Vercel installs and builds it.
+/*
+!index.html
+!package.json
+!package-lock.json
+!src
+!public
