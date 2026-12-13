@@ -73,3 +73,16 @@ test('sprite meets the size limits', () => {
   assert.ok(sprite.length < 800_000, `${sprite.length} bytes`);
   assert.ok(meta.frameWidth * meta.frameCount < 16_000, `${meta.frameWidth * meta.frameCount}px wide`);
 });
+
+test('still sprite holds just the centre frame and the two blink frames', () => {
+  const still = JSON.parse(readFileSync(new URL('public/hero/headturn-still.json', root)));
+  const stillSprite = readFileSync(new URL('public/hero/headturn-still.webp', root));
+  assert.equal(stillSprite.subarray(8, 12).toString(), 'WEBP');
+  assert.ok(stillSprite.length < 100_000, `${stillSprite.length} bytes`);
+  assert.equal(still.frameCount, 3);
+  assert.deepEqual(still.sourceFrames, [
+    meta.sourceFrames[meta.idleIndex],
+    ...meta.blinkIndices.map((i) => meta.sourceFrames[i]),
+  ]);
+  assert.equal(still.frameWidth, meta.frameWidth);
+});

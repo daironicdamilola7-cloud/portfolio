@@ -1,0 +1,16 @@
+{
+  "frameWidth": 454,
+  "frameHeight": 480,
+  "frameCount": 3,
+  "turnCount": 1,
+  "idleIndex": 0,
+  "blinkIndices": [
+    1,
+    2
+  ],
+  "sourceFrames": [
+    228,
+    219,
+    222
+  ]
+}

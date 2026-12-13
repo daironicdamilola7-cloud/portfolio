@@ -10,5 +10,10 @@
   },
   "devDependencies": {
     "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "gsap": "^3.15.1"
   }
 }

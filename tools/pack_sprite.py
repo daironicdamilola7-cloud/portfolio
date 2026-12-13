@@ -3,6 +3,8 @@
 Reads work/selection.json and work/cutout/s00.png ... and writes
   public/hero/headturn.webp   the strip (frames left to right, in strip order)
   public/hero/headturn.json   frame size and which frame is which, for the page
+  public/hero/headturn-still.webp/.json   centre + two blink frames only, for
+                                          phones and reduce motion
 
 All frames are cropped to the same box (the union of every frame's visible
 pixels) so they stay aligned, then scaled so the strip is under MAX_WIDTH px.
@@ -75,6 +77,27 @@ def main():
     print(f"crop box {box} -> frames {fw}x{fh}")
     print(f"strip {strip.width}x{strip.height}px, {buf.tell():,} bytes at WebP quality {quality}")
     print(f"wrote {OUT_DIR / 'headturn.webp'} and headturn.json")
+
+    # Still mode (phones, reduce motion) only needs the centre frame and the two
+    # blink frames, so it gets its own tiny strip: idle, half closed, closed.
+    still_frames = [idle, *SELECTION["blinkIndices"]]
+    still = Image.new("RGBA", (fw * len(still_frames), fh), (0, 0, 0, 0))
+    for pos, i in enumerate(still_frames):
+        still.paste(strip.crop((i * fw, 0, (i + 1) * fw, fh)), (pos * fw, 0))
+    buf = io.BytesIO()
+    still.save(buf, "WEBP", quality=quality, alpha_quality=min(quality + 10, 100), method=6)
+    (OUT_DIR / "headturn-still.webp").write_bytes(buf.getvalue())
+    still_meta = {
+        "frameWidth": fw,
+        "frameHeight": fh,
+        "frameCount": len(still_frames),
+        "turnCount": 1,
+        "idleIndex": 0,
+        "blinkIndices": [1, 2],
+        "sourceFrames": [frames[i] for i in still_frames],
+    }
+    (OUT_DIR / "headturn-still.json").write_text(json.dumps(still_meta, indent=2))
+    print(f"still strip {still.width}x{still.height}px, {buf.tell():,} bytes -> headturn-still.webp")
 
 
 if __name__ == "__main__":

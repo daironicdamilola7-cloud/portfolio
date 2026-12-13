@@ -20,26 +20,37 @@ const IDLE_BLINK_MAX_MS = 7500;
  * On touch screens, or with "reduce motion" on, it shows the still centre frame
  * and blinks now and then.
  *
- * Options: sprite (WebP URL), meta (JSON URL), forceStill (bool, for testing).
+ * Options: sprite (WebP URL), meta (JSON URL), forceStill (bool, for testing),
+ * still ({ sprite, meta }: optional small strip with only the centre and blink
+ * frames; used in still mode so phones skip the full strip).
  */
-export async function mountHeadTurn(canvas, { sprite, meta, forceStill = false }) {
-  const m = await fetch(meta).then((r) => r.json());
-  const img = new Image();
-  img.src = sprite;
-  await img.decode();
-
-  const fw = m.frameWidth;
-  const fh = m.frameHeight;
-  const idle = m.idleIndex;
-  const last = m.turnCount - 1;
-  const steps = blinkSteps(m.blinkIndices);
-
-  canvas.width = fw;
-  canvas.height = fh;
-  const ctx = canvas.getContext('2d');
-
+export async function mountHeadTurn(canvas, { sprite, meta, still = null, forceStill = false }) {
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const wantsTracking = () => !forceStill && finePointer.matches && !reduceMotion.matches;
+
+  const full = { sprite, meta };
+  let m, img, fw, fh, idle, last, steps, loaded = null, loading = null;
+  const ctx = canvas.getContext('2d');
+
+  async function load(set) {
+    const mm = await fetch(set.meta).then((r) => r.json());
+    const im = new Image();
+    im.src = set.sprite;
+    await im.decode();
+    m = mm;
+    img = im;
+    fw = m.frameWidth;
+    fh = m.frameHeight;
+    idle = m.idleIndex;
+    last = m.turnCount - 1;
+    steps = blinkSteps(m.blinkIndices);
+    canvas.width = fw;
+    canvas.height = fh;
+    loaded = set;
+  }
+
+  await load(still && !wantsTracking() ? still : full);
   let interactive = false;
 
   let state = { x: idle, v: 0 };
@@ -132,7 +143,19 @@ export async function mountHeadTurn(canvas, { sprite, meta, forceStill = false }
   }
 
   function updateMode() {
-    interactive = !forceStill && finePointer.matches && !reduceMotion.matches;
+    // Started on the small still strip and now able to track: fetch the full
+    // strip first, stay still meanwhile.
+    if (wantsTracking() && loaded !== full) {
+      loading ??= load(full)
+        .then(() => {
+          state = { x: idle, v: 0 };
+          target = idle;
+          updateMode();
+        })
+        .finally(() => (loading = null));
+      return;
+    }
+    interactive = wantsTracking();
     canvas.dataset.mode = interactive ? 'tracking' : 'still';
     if (!interactive) {
       state = { x: idle, v: 0 };     // snap to centre, no movement
@@ -150,7 +173,9 @@ export async function mountHeadTurn(canvas, { sprite, meta, forceStill = false }
   updateMode();
 
   return {
-    meta: m,
+    get meta() {
+      return m;
+    },
     blink,
     destroy() {
       cancelAnimationFrame(raf);

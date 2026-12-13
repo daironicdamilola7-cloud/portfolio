@@ -3,15 +3,368 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Site</title>
-    <link rel="stylesheet" href="/style.css" />
+    <title>Damilola Iromini | Workload automation and AI automation</title>
+    <meta
+      name="description"
+      content="Workload Automation Engineer with three years on BMC Control-M, now building AI tools that make operations faster to fix. Based in Paris, open to roles in Paris and Calgary."
+    />
+    <meta name="theme-color" content="#EFEDE5" />
+    <link
+      rel="preload"
+      href="/hero/headturn.webp"
+      as="image"
+      type="image/webp"
+      media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    />
+    <script>
+      // Hide the hero text until its short intro plays, but only when motion is welcome,
+      // and never for more than 2.5 s in case the script fails to load.
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('js-motion');
+        setTimeout(() => document.documentElement.classList.add('intro-done'), 2500);
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
   </head>
   <body>
+    <a class="skip-link" href="#work">Skip to the work</a>
+
+    <header class="topbar">
+      <a class="topbar__name" href="#intro">Damilola Iromini</a>
+      <a class="button button--small" href="/Damilola-Iromini-CV.pdf" download>Download CV</a>
+    </header>
+
+    <nav class="rail" aria-label="Sections">
+      <ol class="rail__steps">
+        <li><a href="#intro" class="rail__step"><span class="rail__num">00</span><span class="rail__label">Intro</span></a></li>
+        <li><a href="#work" class="rail__step"><span class="rail__num">01</span><span class="rail__label">Featured work</span></a></li>
+        <li><a href="#more" class="rail__step"><span class="rail__num">02</span><span class="rail__label">More work</span></a></li>
+        <li><a href="#about" class="rail__step"><span class="rail__num">03</span><span class="rail__label">About</span></a></li>
+        <li><a href="#contact" class="rail__step"><span class="rail__num">04</span><span class="rail__label">Contact</span></a></li>
+      </ol>
+    </nav>
+
     <main>
-      <h1>My Site</h1>
-      <p>Edit <code>index.html</code>, <code>style.css</code> or <code>main.js</code> and the page updates as you save.</p>
-      <button id="counter" type="button">Clicked 0 times</button>
+      <!-- 00 Intro -->
+      <section id="intro" class="hero" data-section>
+        <div class="hero__text">
+          <h1 class="hero__name" data-intro>Damilola<br />Iromini</h1>
+          <p class="hero__headline" data-intro>
+            Workload Automation Engineer <span class="hero__divider" aria-hidden="true"></span>
+            AI-Driven Automation
+          </p>
+          <p class="hero__sub" data-intro>
+            Three years keeping enterprise job scheduling running on BMC Control-M, now building AI
+            tools that make operations faster to fix.
+          </p>
+          <p class="hero__actions" data-intro>
+            <a class="button" href="#work">See the work</a>
+            <a class="button button--quiet" href="/Damilola-Iromini-CV.pdf" download>Download CV</a>
+          </p>
+        </div>
+
+        <figure class="hero__figure">
+          <canvas
+            id="head"
+            class="hero__canvas"
+            width="454"
+            height="480"
+            role="img"
+            aria-label="Illustrated portrait of Damilola that turns to follow your cursor"
+          ></canvas>
+        </figure>
+
+        <ul class="proof" aria-label="At a glance" data-intro>
+          <li>3 years in workload automation</li>
+          <li>3 BMC certifications</li>
+          <li>3 live apps</li>
+        </ul>
+      </section>
+
+      <!-- 01 Featured work -->
+      <section id="work" class="section" data-section aria-labelledby="work-title">
+        <h2 id="work-title" class="section__title">Featured work</h2>
+
+        <article class="feature">
+          <div class="feature__text">
+            <p class="status status--live">Live</p>
+            <h3 class="feature__name">Tonephraser</h3>
+            <p class="feature__lede">An AI tone and voice rewriting tool.</p>
+            <dl class="facts">
+              <dt>What it does</dt>
+              <dd>
+                Rewrites text in four tones (professional, friendly, casual, confident) and can match
+                your own writing style from a sample.
+              </dd>
+              <dt>How I built it</dt>
+              <dd>
+                Next.js on Vercel, the Anthropic API (Claude Haiku and Sonnet), Upstash Redis for rate
+                limiting and Supabase for the waitlist. The server-side key is never exposed to the
+                browser.
+              </dd>
+              <dt>Product thinking</dt>
+              <dd>
+                Three access tiers: a free demo (5 rewrites a day), a bring-your-own-key developer mode
+                and a managed Pro tier with a waitlist.
+              </dd>
+            </dl>
+            <p class="links">
+              <a href="https://tonephraser-text-rewriter-app.vercel.app" target="_blank" rel="noopener">Open the app</a>
+              <a href="https://github.com/daironicdamilola7-cloud/tonephraser-text-rewriter-app" target="_blank" rel="noopener">View the code</a>
+            </p>
+          </div>
+          <div class="feature__media feature__media--stack" data-reveal>
+            <img
+              class="shot shot--back"
+              src="/img/tonephraser-home.webp"
+              width="1133"
+              height="561"
+              loading="lazy"
+              decoding="async"
+              alt="Tonephraser home page: “Rewrite any draft in the tone you mean”, with a before and after example in a confident tone"
+            />
+            <img
+              class="shot shot--front"
+              src="/img/tonephraser-rewrite.webp"
+              width="564"
+              height="631"
+              loading="lazy"
+              decoding="async"
+              alt="Tonephraser rewrite screen: tone buttons, the text to rewrite and the professional rewrite side by side"
+            />
+            <img
+              class="shot shot--tiers"
+              src="/img/tonephraser-tiers.webp"
+              width="1155"
+              height="491"
+              loading="lazy"
+              decoding="async"
+              alt="The three ways to use Tonephraser: free demo, your own key, and Pro with a waitlist"
+            />
+          </div>
+        </article>
+
+        <article class="feature feature--flip">
+          <div class="feature__text">
+            <p class="status status--progress">In progress</p>
+            <h3 class="feature__name">Control-M Incident Assistant</h3>
+            <p class="feature__lede">
+              Reads Control-M job failure logs and uses an LLM to summarise the error, suggest a likely
+              cause and draft the incident ticket.
+            </p>
+            <dl class="facts">
+              <dt>Why it matters</dt>
+              <dd>It connects my Control-M operations work directly to AI automation.</dd>
+              <dt>Stack</dt>
+              <dd>Python and Mistral models.</dd>
+            </dl>
+          </div>
+          <figure class="feature__media" data-reveal>
+            <img
+              class="shot"
+              src="/img/controlm-workflow.webp"
+              width="810"
+              height="423"
+              loading="lazy"
+              decoding="async"
+              alt="Hand-drawn workflow: a job failure log is analysed by an LLM, which drafts an incident ticket with severity, root cause and suggested fix"
+            />
+            <figcaption>Planned workflow (draft)</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <!-- 02 More work -->
+      <section id="more" class="section" data-section aria-labelledby="more-title">
+        <h2 id="more-title" class="section__title">More work</h2>
+        <div class="cards">
+          <article class="card" data-reveal>
+            <img
+              class="card__shot"
+              src="/img/classfeeds-home.webp"
+              width="922"
+              height="550"
+              loading="lazy"
+              decoding="async"
+              alt="ClassFeeds home page: “Bridge the gap between classroom and home”"
+            />
+            <div class="card__body">
+              <p class="status status--live">Live prototype</p>
+              <h3 class="card__name">ClassFeeds</h3>
+              <p class="card__role">EdTech SaaS, as product lead</p>
+              <p>
+                I turned my PRD into a live product site built with v0 on Vercel, with features for
+                teachers, parents and school leaders, plus onboarding and pricing.
+              </p>
+              <p class="card__behind">
+                Behind it: user research, PRDs, a competitor audit of 8 Nigerian platforms and a
+                go-to-market plan (a free pilot, then a per-student fee per term).
+              </p>
+              <p class="links">
+                <a href="https://v0-classfeeds-specifications.vercel.app" target="_blank" rel="noopener">Open the site</a>
+              </p>
+            </div>
+          </article>
+
+          <article class="card" data-reveal>
+            <img
+              class="card__shot"
+              src="/img/autopulse-signin.webp"
+              width="1328"
+              height="627"
+              loading="lazy"
+              decoding="async"
+              alt="AutoPulse sign-in page: “Keep every visit, task, and decision moving”"
+            />
+            <div class="card__body">
+              <p class="status status--live">Live</p>
+              <h3 class="card__name">AutoPulse Care Dashboard</h3>
+              <p class="card__role">Care-operations dashboard</p>
+              <p>
+                Built with v0, with Supabase sign-in, deployed on Vercel and managed in GitHub through
+                pull requests.
+              </p>
+              <p class="links">
+                <a href="https://autopulse-care-dashboard-revamp.vercel.app" target="_blank" rel="noopener">Open the dashboard</a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 About -->
+      <section id="about" class="section about" data-section aria-labelledby="about-title">
+        <h2 id="about-title" class="section__title">About</h2>
+
+        <div class="about__intro">
+          <div class="about__text">
+            <p>
+              I started in IT operations on the mainframe: z/OS, JCL, CICS, SDSF and REXX, then a CA1 →
+              Control-M for Tape migration and onboarding a client onto Control-M SaaS. That work showed
+              me how much of operations is repetitive diagnosis, and that's what I now build AI to
+              handle.
+            </p>
+            <p>
+              My master's in digital marketing and CRM (IÉSEG) means I can also explain the system to
+              the people who use it.
+            </p>
+            <p>Based in Paris. Open to automation roles in Paris and Calgary.</p>
+          </div>
+          <img
+            class="about__photo"
+            src="/img/about-photo.webp"
+            width="960"
+            height="960"
+            loading="lazy"
+            decoding="async"
+            alt="Damilola by a window, in a sage green shirt"
+          />
+        </div>
+
+        <div class="about__grid">
+          <div>
+            <h3 class="about__heading">Through the years</h3>
+            <ol class="timeline">
+              <li>
+                <span class="timeline__year">’21</span>
+                <p>Field Marketing Intern (UK &amp; Ireland), Aircall, Paris: +25% marketing-qualified leads</p>
+              </li>
+              <li>
+                <span class="timeline__year">’22</span>
+                <p>Inbound Customer Rep (UK market), Comdata Group for Nissan, Paris</p>
+              </li>
+              <li>
+                <span class="timeline__year">’23</span>
+                <p>Associate Consultant, Mainframe &amp; Workload Automation, BMC Software, Paris</p>
+              </li>
+              <li>
+                <span class="timeline__year">’24</span>
+                <p>BMC certifications: Helix Control-M, then Control-M 21.x for Operators</p>
+              </li>
+              <li>
+                <span class="timeline__year">’25</span>
+                <p>
+                  CA1 → Control-M for Tape migration: test strategy and CTTRPT report conversion. BMC
+                  Control-M/Tape Fundamentals certification
+                </p>
+              </li>
+              <li class="timeline__now">
+                <span class="timeline__year">’26</span>
+                <p>
+                  Shipped Tonephraser, ClassFeeds and AutoPulse. Building the Control-M Incident
+                  Assistant
+                </p>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="vitals" aria-labelledby="vitals-title">
+            <h3 id="vitals-title" class="about__heading">Vitals</h3>
+            <dl>
+              <dt>Currently</dt>
+              <dd>Building AI automation tools</dd>
+              <dt>Previously</dt>
+              <dd>Associate Consultant, Mainframe &amp; Workload Automation, BMC Software</dd>
+              <dt>Based in</dt>
+              <dd>Paris, France</dd>
+              <dt>Open to</dt>
+              <dd>Workload automation and AI automation roles in Paris and Calgary</dd>
+              <dt>Languages</dt>
+              <dd>English (native), French (B1)</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="about__grid about__grid--lists">
+          <div>
+            <h3 class="about__heading">Certifications</h3>
+            <ul class="plain-list">
+              <li>BMC Certified Associate: Helix Control-M <span class="when">Jun 2024</span></li>
+              <li>BMC Control-M Certified Associate: Control-M 21.x for Operators <span class="when">Sept 2024</span></li>
+              <li>BMC Fundamentals Control-M/Tape Using <span class="when">Sept 2025</span></li>
+              <li>ITIL 4 Foundation, PeopleCert <span class="when">Jan 2025</span></li>
+              <li>TS Academy: AI &amp; Automation <span class="when">Oct 2026</span></li>
+              <li>TS Academy: Product Management <span class="when">Jul 2026</span></li>
+              <li>McKinsey.org Forward Program <span class="when">Dec 2025</span></li>
+              <li>Interskill: Mainframe Application Programmer <span class="when">Sept 2023</span></li>
+              <li>Scrum Product Owner Accredited Certification (SPOAC) <span class="when">Jun 2019</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="about__heading">Education</h3>
+            <ul class="plain-list">
+              <li>Master in Digital Marketing &amp; CRM (Grade de Master), IÉSEG <span class="when">2023</span></li>
+              <li>Bachelor in Mass Communications, Bowen University <span class="when">2013</span></li>
+            </ul>
+            <h3 class="about__heading">Tools and skills</h3>
+            <p class="skills">
+              Control-M, z/OS, JCL, REXX, Python, Anthropic API, Next.js, Supabase, Vercel, GitHub,
+              ITIL 4, product management
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Contact -->
+      <section id="contact" class="section contact" data-section aria-labelledby="contact-title">
+        <h2 id="contact-title" class="section__title">Contact</h2>
+        <p class="contact__line">
+          I'm looking for workload automation and AI automation roles in Paris and Calgary.
+        </p>
+        <p class="contact__links">
+          <a class="button" href="mailto:dami.iromini@gmail.com">Email me</a>
+          <a class="button button--quiet" href="/Damilola-Iromini-CV.pdf" download>Download CV</a>
+        </p>
+        <ul class="contact__list">
+          <li><a href="mailto:dami.iromini@gmail.com">dami.iromini@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/damilola-iromini-16b15910a" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/daironicdamilola7-cloud" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </section>
     </main>
-    <script type="module" src="/main.js"></script>
+
+    <footer class="footer">
+      <p>Damilola Henrietta Iromini, Paris</p>
+    </footer>
   </body>
 </html>
