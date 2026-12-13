@@ -22,7 +22,6 @@ JOBS = {
     "tonephraser-home": ("tonephraser-1.png", None, 1400, 85),
     "tonephraser-tiers": ("tonephraser-2.png", None, 1400, 85),
     "tonephraser-rewrite": ("tonephraser-rewrite.png", None, 900, 85),
-    "controlm-workflow": ("controlm-1.png", None, 1400, 85),
     # Cut the "Trusted by leading Nigerian schools" line off the bottom: it isn't a claim we can back up.
     "classfeeds-home": ("classfeeds-1.png", "bottom:48", 1400, 85),
     "autopulse-signin": ("autopulse-1.png", None, 1400, 85),

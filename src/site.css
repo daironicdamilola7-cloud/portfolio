@@ -189,6 +189,7 @@ a:hover {
   font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 /* Each step's marker: a ring that fills in once you've reached it. */
@@ -211,14 +212,10 @@ a:hover {
   grid-column: 2;
   font-size: 0.8125rem;
   line-height: 1.2;
-  opacity: 0;
-  transition: opacity 0.2s;
 }
 
-.rail__step:hover .rail__label,
-.rail__step:focus-visible .rail__label,
-.rail__step[aria-current='true'] .rail__label {
-  opacity: 1;
+.rail__step:hover {
+  color: var(--ink);
 }
 
 .rail__step.is-done::before {
@@ -237,8 +234,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail__step::before,
-  .rail__label {
+  .rail__step::before {
     transition: none;
   }
 }
@@ -288,10 +284,6 @@ main,
 }
 
 .hero__headline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
   font-family: var(--display);
   font-size: var(--step-1);
   font-weight: 500;
@@ -299,10 +291,12 @@ main,
   margin-bottom: 1.25rem;
 }
 
-.hero__divider {
-  width: 1.5rem;
-  height: 2px;
-  background: var(--sage);
+.hero__headline span {
+  display: block;
+}
+
+.hero__headline span + span {
+  color: var(--sage);
 }
 
 .hero__sub {
@@ -326,6 +320,7 @@ main,
   margin: 0;
   justify-self: center;
   width: min(100%, 27rem);
+  isolation: isolate;
 }
 
 /* A window-shaped arch of sage light behind the head. */
@@ -335,10 +330,12 @@ main,
   inset: 12% 6% 0;
   border-radius: 999px 999px 0 0;
   background: var(--sage-mist);
+  z-index: -1;
 }
 
 .hero__canvas {
   position: relative;
+  z-index: 1;
   width: 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
   mask-image: linear-gradient(to bottom, #000 92%, transparent);
@@ -358,9 +355,23 @@ main,
   font-weight: 500;
 }
 
-/* Hero intro: hidden only while the short load sequence is due to play. */
-.js-motion:not(.intro-done) [data-intro] {
-  opacity: 0;
+/* Hero intro: plain CSS so it never waits for scripts, finished by ~0.75 s.
+   Phones and reduce-motion get the text straight away. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-intro] {
+    animation: intro-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero__headline { animation-delay: 0.06s; }
+  .hero__sub { animation-delay: 0.12s; }
+  .hero__actions { animation-delay: 0.18s; }
+  .proof { animation-delay: 0.24s; }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 /* ---------- Status ---------- */
@@ -490,6 +501,81 @@ main,
 .shot--tiers {
   grid-column: 1 / span 7;
   grid-row: 2;
+}
+
+/* Control-M Incident Assistant: the planned flow, left to right. */
+.flow__steps {
+  list-style: none;
+  margin: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 2.5rem;
+  align-items: stretch;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.45);
+}
+
+.flow__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  border: 1.5px solid var(--stone);
+  border-radius: 0.5rem;
+  background: var(--paper);
+}
+
+.flow__step--model {
+  border-color: var(--sage);
+  background: var(--sage-mist);
+}
+
+.flow__step--out {
+  border-color: var(--sage);
+}
+
+/* Arrow from each step to the next. */
+.flow__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -2.5rem;
+  width: 2.5rem;
+  height: 12px;
+  transform: translateY(-50%);
+  background:
+    linear-gradient(var(--sage), var(--sage)) left center / calc(100% - 0.6rem) 1.5px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M0 0L10 6L0 12z' fill='%234F6B57'/%3E%3C/svg%3E") right center / 0.65rem 12px no-repeat;
+  padding-inline: 0.45rem;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.flow__kind {
+  font-family: var(--display);
+  font-size: var(--step--1);
+  color: var(--stone);
+}
+
+.flow__name {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.flow__outputs {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.flow__outputs li + li {
+  margin-top: 0.3rem;
 }
 
 /* ---------- 02 More work ---------- */
@@ -796,6 +882,30 @@ main,
   .about__photo {
     max-width: 26rem;
     aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .flow__steps {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .flow__step:not(:last-child)::after {
+    top: auto;
+    bottom: -2.25rem;
+    right: auto;
+    left: 50%;
+    width: 12px;
+    height: 2.25rem;
+    transform: translateX(-50%);
+    padding-inline: 0;
+    padding-block: 0.4rem;
+    background:
+      linear-gradient(var(--sage), var(--sage)) center top / 1.5px calc(100% - 0.6rem) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M0 0H12L6 10z' fill='%234F6B57'/%3E%3C/svg%3E") center bottom / 12px 0.65rem no-repeat;
+    background-origin: content-box;
+    background-clip: content-box;
   }
 }
 

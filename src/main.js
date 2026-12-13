@@ -8,7 +8,6 @@ import { mountHeadTurn } from './headturn.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const root = document.documentElement;
 const mm = gsap.matchMedia();
 
 // ---------- Hero character ----------
@@ -19,8 +18,9 @@ mountHeadTurn(canvas, {
   still: { sprite: '/hero/headturn-still.webp', meta: '/hero/headturn-still.json' },
 })
   .then(() => {
-    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: 'power1.out' });
+    // Phones and reduce-motion: the portrait just appears.
+    if (matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)').matches) {
+      gsap.fromTo(canvas, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power1.out' });
     }
   })
   .catch(() => {
@@ -29,22 +29,9 @@ mountHeadTurn(canvas, {
   });
 
 // ---------- Motion, only when it's welcome ----------
+// The hero intro is plain CSS (site.css). Here: gentle, one-time reveals for
+// the screenshots and cards. Text never animates.
 mm.add('(prefers-reduced-motion: no-preference)', () => {
-  // The one orchestrated moment: the hero text settles in on load.
-  gsap.fromTo(
-    '[data-intro]',
-    { opacity: 0, y: 14 },
-    {
-      opacity: 1,
-      y: 0,
-      duration: 0.6,
-      stagger: 0.07,
-      ease: 'power2.out',
-      onStart: () => root.classList.add('intro-done'),
-    },
-  );
-
-  // Gentle, one-time reveals for the screenshots and cards. Text never animates.
   gsap.utils.toArray('[data-reveal]').forEach((el) => {
     gsap.from(el, {
       opacity: 0,
@@ -56,15 +43,16 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   });
 });
 
-mm.add('(prefers-reduced-motion: reduce)', () => {
-  root.classList.add('intro-done');
-});
-
 // ---------- Section rail: the current step and the ones you've passed ----------
+// Measured live on every scroll, so late layout changes (fonts, images) can't
+// leave it pointing at the wrong section.
 const steps = [...document.querySelectorAll('.rail__step')];
 const sections = steps.map((a) => document.querySelector(a.getAttribute('href')));
+let current = -1;
 
 function setActive(index) {
+  if (index === current) return;
+  current = index;
   steps.forEach((step, i) => {
     step.classList.toggle('is-done', i < index);
     if (i === index) step.setAttribute('aria-current', 'true');
@@ -72,21 +60,32 @@ function setActive(index) {
   });
 }
 
-sections.forEach((section, i) => {
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top 45%',
-    end: 'bottom 45%',
-    onToggle: (self) => self.isActive && setActive(i),
+function activeIndex() {
+  const doc = document.documentElement;
+  // At the very bottom the last section is current, even if it's short.
+  if (window.scrollY + window.innerHeight >= doc.scrollHeight - 4) return sections.length - 1;
+  // A section is current once its top passes 40% of the screen. Contact is
+  // short, so it counts as soon as its heading is in the top three quarters.
+  const last = sections.length - 1;
+  if (sections[last].getBoundingClientRect().top <= window.innerHeight * 0.75) return last;
+  const line = window.innerHeight * 0.4;
+  let index = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= line) index = i;
   });
-});
+  return index;
+}
 
-// The last section is short, so mark it once the page reaches the bottom.
-ScrollTrigger.create({
-  start: 'max - 2',
-  end: 'max',
-  onEnter: () => setActive(sections.length - 1),
-  onLeaveBack: () => setActive(sections.length - 2),
-});
+let queued = false;
+function update() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    setActive(activeIndex());
+  });
+}
 
-setActive(0);
+window.addEventListener('scroll', update, { passive: true });
+window.addEventListener('resize', update);
+update();

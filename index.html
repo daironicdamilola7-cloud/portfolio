@@ -16,14 +16,6 @@
       type="image/webp"
       media="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
     />
-    <script>
-      // Hide the hero text until its short intro plays, but only when motion is welcome,
-      // and never for more than 2.5 s in case the script fails to load.
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        document.documentElement.classList.add('js-motion');
-        setTimeout(() => document.documentElement.classList.add('intro-done'), 2500);
-      }
-    </script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -50,8 +42,8 @@
         <div class="hero__text">
           <h1 class="hero__name" data-intro>Damilola<br />Iromini</h1>
           <p class="hero__headline" data-intro>
-            Workload Automation Engineer <span class="hero__divider" aria-hidden="true"></span>
-            AI-Driven Automation
+            <span>Workload Automation Engineer</span>
+            <span>AI-Driven Automation</span>
           </p>
           <p class="hero__sub" data-intro>
             Three years keeping enterprise job scheduling running on BMC Control-M, now building AI
@@ -75,7 +67,7 @@
         </figure>
 
         <ul class="proof" aria-label="At a glance" data-intro>
-          <li>3 years in workload automation</li>
+          <li>3 years in mainframe and workload automation</li>
           <li>3 BMC certifications</li>
           <li>3 live apps</li>
         </ul>
@@ -159,17 +151,26 @@
               <dd>Python and Mistral models.</dd>
             </dl>
           </div>
-          <figure class="feature__media" data-reveal>
-            <img
-              class="shot"
-              src="/img/controlm-workflow.webp"
-              width="810"
-              height="423"
-              loading="lazy"
-              decoding="async"
-              alt="Hand-drawn workflow: a job failure log is analysed by an LLM, which drafts an incident ticket with severity, root cause and suggested fix"
-            />
-            <figcaption>Planned workflow (draft)</figcaption>
+          <figure class="feature__media flow" data-reveal>
+            <ol class="flow__steps">
+              <li class="flow__step">
+                <span class="flow__kind">Input</span>
+                <span class="flow__name">Control-M job failure log</span>
+              </li>
+              <li class="flow__step flow__step--model">
+                <span class="flow__kind">Analysis</span>
+                <span class="flow__name">Mistral model</span>
+              </li>
+              <li class="flow__step flow__step--out">
+                <span class="flow__kind">Output</span>
+                <ul class="flow__outputs">
+                  <li>Summary of the error</li>
+                  <li>Likely cause</li>
+                  <li>Incident ticket draft</li>
+                </ul>
+              </li>
+            </ol>
+            <figcaption>Planned workflow</figcaption>
           </figure>
         </article>
       </section>
