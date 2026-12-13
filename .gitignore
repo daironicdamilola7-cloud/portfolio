@@ -21,3 +21,7 @@ Thumbs.db
 
 .vercel
 .env*
+
+# Claude design skills stay local
+.claude/skills/
+skills-lock.json
