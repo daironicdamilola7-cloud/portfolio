@@ -45,9 +45,9 @@ def main():
         sizes[name] = {"width": im.width, "height": im.height, "bytes": out.stat().st_size}
         print(f"{name:22} {im.width}x{im.height}  {out.stat().st_size / 1024:.0f} KB")
 
-    # The CV with the phone number hidden and the Comdata dates fixed (cv-1.pdf), not cv.pdf.
-    shutil.copyfile(SRC / "cv-1.pdf", ROOT / "public" / "Damilola-Iromini-CV.pdf")
-    print("cv-1.pdf -> public/Damilola-Iromini-CV.pdf")
+    # The CV with the phone number hidden and the Comdata dates fixed (cv-2.pdf), not cv.pdf.
+    shutil.copyfile(SRC / "cv-2.pdf", ROOT / "public" / "Damilola-Iromini-CV.pdf")
+    print("cv-2.pdf -> public/Damilola-Iromini-CV.pdf")
 
     (IMG / "sizes.json").write_text(json.dumps(sizes, indent=2))
 
