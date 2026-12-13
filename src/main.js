@@ -55,7 +55,7 @@ function setActive(index) {
   current = index;
   steps.forEach((step, i) => {
     step.classList.toggle('is-done', i < index);
-    if (i === index) step.setAttribute('aria-current', 'true');
+    if (i === index) step.setAttribute('aria-current', 'location');
     else step.removeAttribute('aria-current');
   });
 }
@@ -88,4 +88,6 @@ function update() {
 
 window.addEventListener('scroll', update, { passive: true });
 window.addEventListener('resize', update);
+window.addEventListener('load', update);
+document.fonts?.ready.then(update);
 update();

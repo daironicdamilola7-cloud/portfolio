@@ -157,6 +157,12 @@ export async function mountHeadTurn(canvas, { sprite, meta, still = null, forceS
     }
     interactive = wantsTracking();
     canvas.dataset.mode = interactive ? 'tracking' : 'still';
+    canvas.setAttribute(
+      'aria-label',
+      interactive
+        ? 'Illustrated portrait of Damilola that turns to follow your cursor'
+        : 'Illustrated portrait of Damilola',
+    );
     if (!interactive) {
       state = { x: idle, v: 0 };     // snap to centre, no movement
       target = idle;
