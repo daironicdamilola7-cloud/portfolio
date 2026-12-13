@@ -4,6 +4,13 @@ node_modules/
 # Build output from `npm run build`
 dist/
 
+# Python virtual environment
+.venv/
+
+# Source video and intermediate frames (only the finished sprite is committed)
+content/*.mp4
+work/
+
 # Personal Claude Code settings
 .claude/settings.local.json
 

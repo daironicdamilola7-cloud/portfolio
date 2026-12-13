@@ -1,0 +1,43 @@
+.ht-hero {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.ht-canvas {
+  width: min(70vw, 24rem);
+  height: auto;
+  /* The video crops the shoulders with a straight edge: fade it out. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, #000 92%, transparent);
+}
+
+/* Test page only. */
+.ht-test {
+  display: block;
+  place-items: initial;
+}
+
+.ht-panel {
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.ht-panel a {
+  margin-left: 0.5rem;
+}
+
+.ht-panel .pass {
+  color: #17663a;
+}
+
+.ht-panel .fail {
+  color: #a3191f;
+  font-weight: 600;
+}

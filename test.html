@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Head-turn hero test</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/src/headturn.css" />
+  </head>
+  <body class="ht-test">
+    <section class="ht-hero">
+      <canvas id="head" class="ht-canvas" role="img" aria-label="Portrait that turns to follow the cursor"></canvas>
+      <h1>Hi, move your cursor around.</h1>
+    </section>
+
+    <aside class="ht-panel" aria-live="polite">
+      <p><strong>Mode:</strong> <span id="mode">loading…</span>
+        · <strong>Frame:</strong> <span id="frame">–</span>
+        · <strong>Source:</strong> <span id="source">–</span></p>
+      <p>
+        <button id="run-test" type="button">Run direction test</button>
+        <button id="blink" type="button">Blink</button>
+        <a id="still-link" href="?still=1">Preview phone / reduce-motion mode</a>
+      </p>
+      <ol id="results"></ol>
+    </aside>
+
+    <script type="module">
+      import { mountHeadTurn } from '/src/headturn.js';
+
+      const params = new URLSearchParams(location.search);
+      const forceStill = params.has('still');
+      const canvas = document.querySelector('#head');
+      const hero = await mountHeadTurn(canvas, {
+        sprite: '/hero/headturn.webp',
+        meta: '/hero/headturn.json',
+        forceStill,
+      });
+      const { idleIndex, turnCount, sourceFrames } = hero.meta;
+
+      const stillLink = document.querySelector('#still-link');
+      if (forceStill) { stillLink.href = '?'; stillLink.textContent = 'Back to cursor tracking'; }
+
+      // Live readout.
+      const show = () => {
+        const f = Number(canvas.dataset.frame);
+        document.querySelector('#mode').textContent = canvas.dataset.mode;
+        document.querySelector('#frame').textContent =
+          `${f} of ${sourceFrames.length - 1}` + (f === idleIndex ? ' (idle)' : f >= turnCount ? ' (blink)' : f < idleIndex ? ' (looking left)' : ' (looking right)');
+        document.querySelector('#source').textContent =
+          `clip frame ${sourceFrames[f]} (${(sourceFrames[f] / 24).toFixed(2)} s)`;
+        requestAnimationFrame(show);
+      };
+      show();
+
+      document.querySelector('#blink').addEventListener('click', () => hero.blink());
+
+      // Direction test: fake pointer moves, wait for the spring to settle, check the frame.
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const moveTo = (x) => window.dispatchEvent(new PointerEvent('pointermove', { clientX: x, pointerType: 'mouse' }));
+      const frame = () => Number(canvas.dataset.frame);
+      const rect = canvas.getBoundingClientRect();
+      const headX = rect.left + rect.width / 2;
+
+      document.querySelector('#run-test').addEventListener('click', async () => {
+        const out = document.querySelector('#results');
+        out.innerHTML = '';
+        const check = (name, ok, detail) => {
+          const li = document.createElement('li');
+          li.textContent = `${ok ? 'PASS' : 'FAIL'}: ${name} (${detail})`;
+          li.className = ok ? 'pass' : 'fail';
+          out.append(li);
+        };
+        if (canvas.dataset.mode !== 'tracking') {
+          check('cursor tracking is on', false, 'this browser is in still mode, so there is nothing to test');
+          return;
+        }
+        moveTo(window.innerWidth - 1); await wait(1500);
+        check('cursor at the right edge → far-right look', frame() === turnCount - 1, `frame ${frame()}, expected ${turnCount - 1}`);
+        moveTo(headX + (window.innerWidth - headX) / 2); await wait(1500);
+        check('cursor halfway right → looking right, not fully', frame() > idleIndex && frame() < turnCount - 1, `frame ${frame()}`);
+        moveTo(headX); await wait(1500);
+        check('cursor over the head → idle', frame() === idleIndex, `frame ${frame()}, expected ${idleIndex}`);
+        moveTo(0); await wait(1500);
+        check('cursor at the left edge → far-left look', frame() === 0, `frame ${frame()}, expected 0`);
+        document.documentElement.dispatchEvent(new MouseEvent('mouseleave'));
+        const seen = new Set();
+        const t0 = performance.now();
+        while (performance.now() - t0 < 1800) { seen.add(frame()); await wait(10); }
+        check('cursor leaves → blinks', [...seen].some((f) => f >= turnCount), `frames seen: ${[...seen].join(', ')}`);
+        check('…and ends at idle', frame() === idleIndex, `frame ${frame()}, expected ${idleIndex}`);
+      });
+    </script>
+  </body>
+</html>
